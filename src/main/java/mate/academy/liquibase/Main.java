@@ -21,17 +21,23 @@ public class Main {
         // use this session factory when you will initialize service instances
         SessionFactory sessionFactory = HibernateUtil.getSessionFactory();
 
+        Country uk = new Country("Ukraine");
         Country usa = new Country("USA");
         CountryService countryService = new CountryServiceImpl(
                 new CountryDaoImpl(sessionFactory)); // TODO: initialize this instance
         countryService.save(usa);
+        countryService.save(uk);
 
         Actor vinDiesel = new Actor("Vin Diesel");
         vinDiesel.setCountry(usa);
+
         ActorService actorService = new ActorServiceImpl(
                 new ActorDaoImpl(sessionFactory)); // TODO: initialize this instance
         actorService.save(vinDiesel);
 
+        Actor jeka = new Actor("Shylov Evhenii");
+        actorService.save(jeka);
+        jeka.setCountry(uk);
         Movie fastAndFurious = new Movie("Fast and Furious");
         fastAndFurious.setActors(List.of(vinDiesel));
         MovieService movieService = new MovieServiceImpl(
